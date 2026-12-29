@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Splitter Picture Guide — Instagram Grid Maker, Carousel Splitter &amp; Multi-Page Poster Printing</title>
+  <meta name="description" content="Practical guide to Splitter Picture: split JPG, iPhone HEIC, PNG, WebP, AVIF, and BMP photos into 2–100 equal grid tiles, 3×3 Instagram grids, swipeable carousels, and numbered A4/US Letter print pages directly in your browser." />
+  <link rel="canonical" href="https://splitterpicture.com/instagram-grid-maker" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --ink: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --success: #0f766e;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+    .wrap {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+    .brand {
+      font-weight: 700;
+      font-size: 1.05rem;
+      color: var(--ink);
+      text-decoration: none;
+    }
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 0.92rem;
+    }
+    nav a {
+      color: var(--muted);
+      text-decoration: none;
+    }
+    nav a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px 32px;
+      margin-bottom: 28px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+    }
+    .badge {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--accent-dark);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+    h1 {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      line-height: 1.2;
+      margin: 0 0 14px;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      font-size: 1.06rem;
+      color: var(--muted);
+      margin: 0 0 22px;
+      max-width: 72ch;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--accent);
+      color: #ffffff;
+      text-decoration: none;
+      font-weight: 600;
+      padding: 11px 18px;
+      border-radius: 10px;
+    }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+    .btn-secondary {
+      display: inline-block;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-weight: 600;
+      padding: 10px 16px;
+      border-radius: 10px;
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 18px;
+      margin: 24px 0 32px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+    }
+    .card h2, .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.12rem;
+    }
+    .card p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .card a.more {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+      font-size: 0.92rem;
+    }
+    .card a.more:hover {
+      text-decoration: underline;
+    }
+    section.guide {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px 30px;
+      margin-bottom: 24px;
+    }
+    section.guide h2 {
+      margin: 0 0 12px;
+      font-size: 1.35rem;
+    }
+    section.guide h3 {
+      margin: 20px 0 8px;
+      font-size: 1.05rem;
+    }
+    section.guide p, section.guide li {
+      color: var(--muted);
+    }
+    section.guide a {
+      color: var(--accent);
+      font-weight: 500;
+    }
+    .specs {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 14px;
+      font-size: 0.94rem;
+    }
+    .specs th, .specs td {
+      text-align: left;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+    }
+    .specs th {
+      color: var(--ink);
+      font-weight: 600;
+      background: #f8fafc;
+    }
+    .specs td {
+      color: var(--muted);
+    }
+    footer {
+      margin-top: 36px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 0.88rem;
+      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    footer a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="https://splitterpicture.com/">Splitter Picture</a>
+      <nav aria-label="Core Tools">
+        <a href="https://splitterpicture.com/instagram-grid-maker">Instagram Grid Maker</a>
+        <a href="https://splitterpicture.com/instagram-carousel-splitter">Carousel Splitter</a>
+        <a href="https://splitterpicture.com/split-picture-into-3">Split into 3</a>
+        <a href="https://splitterpicture.com/split-image-for-printing">Print Splitter</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <span class="badge">Privacy-First Browser Image Splitter</span>
+      <h1>Split Images into Grids, Strips &amp; Print Tiles in Your Browser</h1>
+      <p class="lead">
+        <a href="https://splitterpicture.com/">Splitter Picture</a> is a free, client-side image splitting tool that processes everything locally in your browser without uploading photos to a server. Turn JPG, iPhone HEIC, PNG, WebP, AVIF, and BMP images into 2–100 equal grid tiles, seamless swipeable carousels, 3-part banner strips, or numbered A4 and US Letter print pages with 0 px discarded integer-boundary math and instant ZIP export.
+      </p>
+      <div class="cta-row">
+        <a class="btn-primary" href="https://splitterpicture.com/instagram-grid-maker">Open Instagram Grid Maker</a>
+        <a class="btn-secondary" href="https://splitterpicture.com/">Explore All Split Modes</a>
+      </div>
+    </section>
+
+    <div class="grid">
+      <article class="card">
+        <h2>3×3 &amp; Custom Instagram Grids</h2>
+        <p>Slice a single hero photo into crisp 3×1, 3×2, 3×3, or up to 100 grid tiles with numbered upload order for Instagram profile feeds.</p>
+        <a class="more" href="https://splitterpicture.com/instagram-grid-maker">Try Instagram Grid Maker &rarr;</a>
+      </article>
+
+      <article class="card">
+        <h2>Seamless Carousel Splitter</h2>
+        <p>Convert wide panoramas and storyboards into swipeable 1080px-ready Instagram carousel slides with zero seam drift between frames.</p>
+        <a class="more" href="https://splitterpicture.com/instagram-carousel-splitter">Open Carousel Splitter &rarr;</a>
+      </article>
+
+      <article class="card">
+        <h2>Split a Picture into 3 Parts</h2>
+        <p>Create balanced three-panel banners, triptych layouts, or 3-column profile headers horizontally or vertically in one click.</p>
+        <a class="more" href="https://splitterpicture.com/split-picture-into-3">Split Picture into 3 &rarr;</a>
+      </article>
+
+      <article class="card">
+        <h2>Multi-Page Poster Printing</h2>
+        <p>Tile high-resolution artwork or wall posters across numbered A4 or US Letter sheets so any home or office printer can assemble large prints.</p>
+        <a class="more" href="https://splitterpicture.com/split-image-for-printing">Split Image for Printing &rarr;</a>
+      </article>
+    </div>
+
+    <section class="guide">
+      <h2>How Integer-Boundary Splitting Works (0 px Discarded)</h2>
+      <p>
+        Many online crop tools round tile widths down and silently drop remainder pixels along the right or bottom edge, leaving visible gaps or misalignment when tiles are reassembled. When you use the <a href="https://splitterpicture.com/instagram-grid-maker">Splitter Picture Instagram Grid Maker</a>, every column and row boundary is calculated directly against the source dimensions so the full width and height are preserved end-to-end.
+      </p>
+
+      <h3>Supported Formats &amp; Local Privacy</h3>
+      <p>
+        Because decoding and canvas slicing run inside your browser, raw camera exports and personal photos never leave your device. Supported input formats include JPG, iPhone HEIC, PNG, WebP, AVIF, and BMP, with clean PNG/JPG tile downloads packaged into a single ZIP archive.
+      </p>
+
+      <table class="specs">
+        <thead>
+          <tr>
+            <th>Workflow</th>
+            <th>Best Use Case</th>
+            <th>Direct Tool Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Instagram Profile Grid</td>
+            <td>3×3 puzzle feeds, 3×1 profile banners, 2–100 tile grids</td>
+            <td><a href="https://splitterpicture.com/instagram-grid-maker">splitterpicture.com/instagram-grid-maker</a></td>
+          </tr>
+          <tr>
+            <td>Panorama Carousel</td>
+            <td>Seamless multi-slide Instagram &amp; LinkedIn carousels</td>
+            <td><a href="https://splitterpicture.com/instagram-carousel-splitter">splitterpicture.com/instagram-carousel-splitter</a></td>
+          </tr>
+          <tr>
+            <td>3-Panel Triptych</td>
+            <td>Quick 1×3 or 3×1 splits for social headers &amp; collages</td>
+            <td><a href="https://splitterpicture.com/split-picture-into-3">splitterpicture.com/split-picture-into-3</a></td>
+          </tr>
+          <tr>
+            <td>Print Tiling (A4 / Letter)</td>
+            <td>Wall posters, sewing patterns, blueprints, classroom displays</td>
+            <td><a href="https://splitterpicture.com/split-image-for-printing">splitterpicture.com/split-image-for-printing</a></td>
+          </tr>
+          <tr>
+            <td>Large Image Poster Guide</td>
+            <td>Step-by-step multi-page printing &amp; assembly workflow</td>
+            <td><a href="https://splitterpicture.com/print-large-image-on-multiple-pages">splitterpicture.com/print-large-image-on-multiple-pages</a></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3>Printing Large Images Across Multiple Pages</h3>
+      <p>
+        For physical posters, signage, or oversized reference prints, start with <a href="https://splitterpicture.com/split-image-for-printing">Split Image for Printing</a> or follow the <a href="https://splitterpicture.com/print-large-image-on-multiple-pages">Print Large Image on Multiple Pages</a> workflow to match your target paper size (A4 or US Letter), preview grid counts before exporting, and download numbered pages ready for trimming and taping.
+      </p>
+    </section>
+
+    <footer>
+      <span>Guide for <a href="https://splitterpicture.com/">Splitter Picture</a> — Free Browser-Only Image Splitter</span>
+      <span>Primary Tool: <a href="https://splitterpicture.com/instagram-grid-maker">Instagram Grid Maker</a></span>
+    </footer>
+  </div>
+</body>
+</html>
